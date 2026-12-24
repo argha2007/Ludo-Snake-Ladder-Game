@@ -330,7 +330,7 @@
 
   .main-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 304px;
+    grid-template-columns: minmax(0, 1fr) 316px;
     gap: 16px;
     align-items: start;
     overflow-anchor: none;
@@ -977,21 +977,66 @@
     color: #06121e;
   }
 
+  /* Pill-badge Move Log styling */
   .feed {
-    max-height: 155px;
+    max-height: 220px;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    font-size: 0.78rem;
+    gap: 8px;
+    padding-right: 2px;
   }
 
   .entry {
-    padding: 6px 8px;
-    border-radius: 8px;
-    background: var(--surface-soft);
+    --log-accent: var(--accent);
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 11px 8px 13px;
+    border-radius: 11px;
+    background: rgba(0, 0, 0, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-left: 3px solid var(--log-accent);
+    border-top-left-radius: 13px;
+    border-bottom-left-radius: 13px;
+    font-size: 0.77rem;
     line-height: 1.35;
     animation: iosEntryIn 0.28s var(--ease-ios-out) both;
+  }
+
+  body.light .entry {
+    background: rgba(15, 23, 42, 0.035);
+    border-color: rgba(15, 23, 42, 0.08);
+    border-left: 3px solid var(--log-accent);
+  }
+
+  .log-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    max-width: 112px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--log-accent);
+    color: #090d16;
+    font-size: 0.64rem;
+    font-weight: 850;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  }
+
+  .log-msg {
+    flex: 1;
+    min-width: 0;
+    color: var(--text);
+    opacity: 0.94;
+    word-break: break-word;
   }
 
   @keyframes iosEntryIn {
@@ -999,10 +1044,30 @@
     to { opacity: 1; transform: translateY(0) scale(1); }
   }
 
-  .entry.up { border-left: 3px solid var(--ladder); }
-  .entry.down { border-left: 3px solid var(--snake); }
-  .entry.reward { border-left: 3px solid var(--accent); font-weight: 600; }
-  .entry.win { border-left: 3px solid #eab308; font-weight: 700; }
+  .entry.up {
+    background: color-mix(in srgb, var(--ladder) 9%, rgba(0, 0, 0, 0.24));
+  }
+
+  .entry.down {
+    background: color-mix(in srgb, var(--snake) 10%, rgba(0, 0, 0, 0.24));
+  }
+
+  .entry.reward {
+    background: color-mix(in srgb, var(--accent) 11%, rgba(0, 0, 0, 0.24));
+  }
+
+  .entry.reward .log-msg {
+    font-weight: 600;
+  }
+
+  .entry.win {
+    background: rgba(234, 179, 8, 0.14);
+    border-color: rgba(234, 179, 8, 0.35);
+  }
+
+  .entry.win .log-msg {
+    font-weight: 700;
+  }
 
   .backdrop {
     position: fixed;
@@ -1489,7 +1554,7 @@
 
     <aside class="side">
       <div class="panel">
-        <div class="panel-title" id="playersPanelTitle">Players &amp; Rewards</div>
+        <div class="panel-title" id="playersPanelTitle">Players & Rewards</div>
         <div class="player-list" id="playerList"></div>
       </div>
 
@@ -1558,7 +1623,7 @@
         </div>
 
         <div class="row-field">
-          <label id="multiCoinCustomLabel">Player Names, Coins &amp; Styling</label>
+          <label id="multiCoinCustomLabel">Player Names, Coins & Styling</label>
           <div class="roster-customizer-list" id="rosterCustomizerList"></div>
         </div>
       </div>
@@ -1673,7 +1738,7 @@
           <div class="rule-switch-row">
             <div class="rule-row-left">
               <span class="rule-icon-badge" aria-hidden="true">⇅</span>
-              <span class="rule-row-name" id="lblLaddersAndSnakesOnLanding">LADDERS &amp; SNAKES APPLY ON LANDING</span>
+              <span class="rule-row-name" id="lblLaddersAndSnakesOnLanding">LADDERS & SNAKES APPLY ON LANDING</span>
               <button type="button" class="rule-help-btn" data-rule-help="laddersAndSnakesOnLanding" aria-label="Rule info">?</button>
             </div>
             <div class="seg-switch" role="group" aria-label="Ladders and snakes apply on landing">
@@ -1714,7 +1779,7 @@
       </div>
 
       <div class="menu-section">
-        <div class="menu-section-title" id="secDiceMenu">Dice Menu &amp; Rotating Preview</div>
+        <div class="menu-section-title" id="secDiceMenu">Dice Menu & Rotating Preview</div>
         <div class="dice-menu-row">
           <div class="die rot-spin" id="previewDie" title="Click to preview roll" aria-label="Dice preview">
             <svg class="die-pattern-svg" viewBox="0 0 100 100" aria-hidden="true">
@@ -1731,7 +1796,7 @@
           </div>
           <div class="dice-menu-fields">
             <div class="row-field">
-              <label for="menuDicePick" id="diceStyleLabel">Dice Color &amp; Pattern</label>
+              <label for="menuDicePick" id="diceStyleLabel">Dice Color & Pattern</label>
               <select id="menuDicePick">
                 <option value="ivory">Classic Ivory (Lattice)</option>
                 <option value="cyan">Neon Cyan (Wave)</option>
@@ -1819,6 +1884,8 @@
       defaultTurn: 'Your Turn',
       rollBtn: 'Roll Dice',
       logPanelTitle: 'Move Log',
+      logMatchBadge: 'Match',
+      logBonusBadge: 'Bonus',
       sheetTitle: 'Start Menu',
       sheetDesc: 'Set player names, color, coin style, players, language, environment, dice, and game rules before starting.',
       rulesCardTitle: 'GAME RULES (10)',
@@ -1940,6 +2007,8 @@
       defaultTurn: 'আপনার পালা',
       rollBtn: 'ডাইস চালুন',
       logPanelTitle: 'খেলার লগ',
+      logMatchBadge: 'ম্যাচ',
+      logBonusBadge: 'বোনাস',
       sheetTitle: 'স্টার্ট মেনু',
       sheetDesc: 'ম্যাচ শুরুর আগে খেলোয়াড়দের নাম, রঙ, কয়েন স্টাইল, খেলোয়াড় সংখ্যা, ভাষা, থিম, ডাইস ও নিয়ম ঠিক করুন।',
       rulesCardTitle: 'খেলার নিয়ম (১০টি)',
@@ -2061,6 +2130,8 @@
       defaultTurn: 'Tu turno',
       rollBtn: 'Lanzar dado',
       logPanelTitle: 'Registro',
+      logMatchBadge: 'Partida',
+      logBonusBadge: 'Extra',
       sheetTitle: 'Menú de inicio',
       sheetDesc: 'Configura nombres, color, estilo de ficha, jugadores, idioma, entorno, dado y reglas antes de empezar.',
       rulesCardTitle: 'REGLAS DEL JUEGO (10)',
@@ -2182,6 +2253,8 @@
       defaultTurn: 'Votre tour',
       rollBtn: 'Lancer le dé',
       logPanelTitle: 'Journal',
+      logMatchBadge: 'Partie',
+      logBonusBadge: 'Bonus',
       sheetTitle: 'Menu principal',
       sheetDesc: 'Définissez les noms, couleur, style de pion, joueurs, langue, décor, dé et règles avant de jouer.',
       rulesCardTitle: 'RÈGLES DU JEU (10)',
@@ -2303,6 +2376,8 @@
       defaultTurn: 'あなたのターン',
       rollBtn: 'ダイスを振る',
       logPanelTitle: '移動ログ',
+      logMatchBadge: '対戦',
+      logBonusBadge: 'ボーナス',
       sheetTitle: 'スタートメニュー',
       sheetDesc: '開始前に名前・色・コマの形・人数・言語・テーマ・ダイス・ルールを設定してください。',
       rulesCardTitle: 'ゲームルール（10）',
@@ -3247,12 +3322,12 @@
       locked = false;
       dieEl.classList.remove('rolling');
       stopTimer();
-      pushLog(tr.logPaused);
+      pushLog(tr.logPaused, '', tr.logMatchBadge, 'var(--accent)');
       beep(340, 0.12, 'sine', 0.04, 240);
     } else {
       paused = false;
       startTimer();
-      pushLog(tr.logResumed);
+      pushLog(tr.logResumed, '', tr.logMatchBadge, 'var(--accent)');
       beep(280, 0.12, 'sine', 0.04, 420);
       if (players[currentTurn] && players[currentTurn].ai) {
         scheduleAiTurn(matchEpoch);
@@ -3310,7 +3385,7 @@
     backdropEl.classList.add('hide');
     resetTimer(true);
     syncQuickButtons();
-    pushLog(tr.logReset(players[0].name, getEnvLabel(currentEnv)));
+    pushLog(tr.logReset(players[0].name, getEnvLabel(currentEnv)), '', tr.logMatchBadge, 'var(--accent)');
     updateSidebar();
     updatePawns();
   }
@@ -3609,10 +3684,54 @@
     targetDots.forEach((d, idx) => d.classList.toggle('show', lit.includes(idx)));
   }
 
-  function pushLog(msg, kind = '') {
+  function pushLog(msg, kind = '', badgeLabel = null, badgeColor = null) {
+    const tr = t();
+    const activePlayer = players[currentTurn];
+    let resolvedBadge = badgeLabel;
+    let resolvedColor = badgeColor;
+
+    if (!resolvedBadge) {
+      if (kind === 'win') {
+        resolvedBadge = activePlayer ? activePlayer.name : tr.logMatchBadge;
+        resolvedColor = '#eab308';
+      } else if (kind === 'reward') {
+        resolvedBadge = activePlayer ? activePlayer.name : tr.logBonusBadge;
+        resolvedColor = activePlayer ? activePlayer.color : 'var(--accent)';
+      } else if (kind === 'up') {
+        resolvedBadge = activePlayer ? activePlayer.name : tr.logMatchBadge;
+        resolvedColor = 'var(--ladder)';
+      } else if (kind === 'down') {
+        resolvedBadge = activePlayer ? activePlayer.name : tr.logMatchBadge;
+        resolvedColor = 'var(--snake)';
+      } else if (activePlayer) {
+        resolvedBadge = activePlayer.name;
+        resolvedColor = activePlayer.color;
+      } else {
+        resolvedBadge = tr.logMatchBadge;
+        resolvedColor = 'var(--accent)';
+      }
+    }
+
+    if (!resolvedColor) {
+      resolvedColor = activePlayer ? activePlayer.color : 'var(--accent)';
+    }
+
     const div = document.createElement('div');
     div.className = 'entry' + (kind ? ` ${kind}` : '');
-    div.textContent = msg;
+    div.style.setProperty('--log-accent', resolvedColor);
+
+    const badgeSpan = document.createElement('span');
+    badgeSpan.className = 'log-badge';
+    badgeSpan.style.background = resolvedColor;
+    badgeSpan.textContent = resolvedBadge;
+
+    const msgSpan = document.createElement('span');
+    msgSpan.className = 'log-msg';
+    msgSpan.textContent = msg;
+
+    div.appendChild(badgeSpan);
+    div.appendChild(msgSpan);
+
     feedEl.prepend(div);
     while (feedEl.children.length > 28) feedEl.lastChild.remove();
   }
@@ -3629,9 +3748,9 @@
 
         if (m.extraRoll && player.pos < 100) {
           grantExtraRoll = true;
-          pushLog(tr.logCross(player.name, m.threshold, m.label, m.bonus, true), 'reward');
+          pushLog(tr.logCross(player.name, m.threshold, m.label, m.bonus, true), 'reward', player.name, player.color);
         } else {
-          pushLog(tr.logCross(player.name, m.threshold, m.label, m.bonus, false), 'reward');
+          pushLog(tr.logCross(player.name, m.threshold, m.label, m.bonus, false), 'reward', player.name, player.color);
         }
       }
     }
@@ -3783,12 +3902,12 @@
       p.sixesStreak = 0;
       p.onesStreak = 0;
       skipTurnFromStreak = true;
-      pushLog(tr.logThreeSixesSkip(p.name), 'down');
+      pushLog(tr.logThreeSixesSkip(p.name), 'down', p.name, p.color);
     } else if (rolled === 1 && p.onesStreak >= 3 && gameRules.skipTurnOnThreeOnes) {
       p.onesStreak = 0;
       p.sixesStreak = 0;
       skipTurnFromStreak = true;
-      pushLog(tr.logThreeOnesSkip(p.name), 'down');
+      pushLog(tr.logThreeOnesSkip(p.name), 'down', p.name, p.color);
     } else if (p.pos === 0) {
       if (canStartFromYard(rolled)) {
         p.pos = 1;
@@ -3799,16 +3918,16 @@
         updatePawns();
         updateSidebar();
         playThemeStepSfx(0);
-        pushLog(tr.logCoinOut(p.name, rolled, rewardExtraRoll), 'reward');
+        pushLog(tr.logCoinOut(p.name, rolled, rewardExtraRoll), 'reward', p.name, p.color);
         if (checkLevelRewards(p)) rewardExtraRoll = true;
       } else {
         if ((rolled === 6 && gameRules.rollAgainOnSix) || (rolled === 1 && gameRules.rollAgainOnOne)) {
           rewardExtraRoll = true;
         }
-        pushLog(tr.logNeedStartRoll(p.name, rolled));
+        pushLog(tr.logNeedStartRoll(p.name, rolled), '', p.name, p.color);
       }
     } else if (p.pos + rolled > 100 && !gameRules.bouncePastHundred) {
-      pushLog(tr.logExact(p.name, rolled));
+      pushLog(tr.logExact(p.name, rolled), '', p.name, p.color);
       beep(210, 0.1, 'sawtooth', 0.035);
     } else {
       let direction = 1;
@@ -3851,7 +3970,7 @@
           const target = ladders[p.pos];
           p.pts += 30;
           resolvedSnakeOrLadder = true;
-          pushLog(tr.logClimb(p.name, p.pos, target), 'up');
+          pushLog(tr.logClimb(p.name, p.pos, target), 'up', p.name, p.color);
           playThemeLadderClimbSfx();
           await pause(250);
           if (!isEpochValid(epoch)) { locked = false; updateSidebar(); return; }
@@ -3861,7 +3980,7 @@
         } else if (snakes[p.pos]) {
           const target = snakes[p.pos];
           resolvedSnakeOrLadder = true;
-          pushLog(tr.logSlide(p.name, p.pos, target), 'down');
+          pushLog(tr.logSlide(p.name, p.pos, target), 'down', p.name, p.color);
           playThemeSnakeSlideSfx();
           await pause(250);
           if (!isEpochValid(epoch)) { locked = false; updateSidebar(); return; }
@@ -3872,9 +3991,9 @@
 
       if (!resolvedSnakeOrLadder) {
         if (bouncedBack) {
-          pushLog(tr.logBounce(p.name, rolled, p.pos));
+          pushLog(tr.logBounce(p.name, rolled, p.pos), '', p.name, p.color);
         } else {
-          pushLog(tr.logMove(p.name, rolled, p.pos));
+          pushLog(tr.logMove(p.name, rolled, p.pos), '', p.name, p.color);
         }
       }
 
@@ -3897,7 +4016,7 @@
         playerCount: players.length,
         time: finalTime
       };
-      pushLog(tr.logWin(p.name, p.pts, finalTime), 'win');
+      pushLog(tr.logWin(p.name, p.pts, finalTime), 'win', p.name, '#eab308');
       playThemeWinFanfareSfx();
       syncQuickButtons();
       updateSidebar();
@@ -3919,7 +4038,7 @@
     if (skipTurnFromStreak) {
       currentTurn = (currentTurn + 1) % players.length;
     } else if (rollAgainByFace || rewardExtraRoll) {
-      pushLog(tr.logBonus(p.name));
+      pushLog(tr.logBonus(p.name), 'reward', p.name, p.color);
     } else {
       currentTurn = (currentTurn + 1) % players.length;
     }
@@ -3971,7 +4090,7 @@
     backdropEl.classList.add('hide');
     resetTimer(true);
     syncQuickButtons();
-    pushLog(tr.logStart(players[0].name, getEnvLabel(currentEnv)));
+    pushLog(tr.logStart(players[0].name, getEnvLabel(currentEnv)), '', tr.logMatchBadge, 'var(--accent)');
     updateSidebar();
     updatePawns();
   }
