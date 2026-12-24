@@ -9,20 +9,22 @@
     --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
     --ease-ios-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
     --bg-grad:
-      radial-gradient(circle at 16% 14%, rgba(56, 189, 248, 0.16), transparent 42%),
-      radial-gradient(circle at 84% 84%, rgba(74, 222, 128, 0.15), transparent 44%),
-      #070d17;
-    --surface: rgba(13, 22, 38, 0.92);
-    --surface-card: rgba(17, 29, 50, 0.88);
-    --surface-soft: rgba(255, 255, 255, 0.045);
-    --border: rgba(148, 163, 184, 0.24);
+      radial-gradient(circle at 18% 12%, rgba(139, 92, 246, 0.24), transparent 44%),
+      radial-gradient(circle at 84% 86%, rgba(57, 255, 20, 0.14), transparent 46%),
+      radial-gradient(circle at 50% 0%, rgba(245, 197, 66, 0.10), transparent 48%),
+      #06050b;
+    --surface: rgba(17, 13, 30, 0.9);
+    --surface-soft: rgba(167, 139, 250, 0.08);
+    --border: rgba(167, 139, 250, 0.22);
     --text: #f8fafc;
-    --muted: #94a3b8;
-    --ludo-accent: #38bdf8;
-    --ludo-accent-soft: rgba(56, 189, 248, 0.15);
-    --snake-accent: #4ade80;
-    --snake-accent-soft: rgba(74, 222, 128, 0.15);
-    --shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+    --muted: #a79ec4;
+    --gold: #f5c542;
+    --gold-soft: rgba(245, 197, 66, 0.14);
+    --gold-border: rgba(245, 197, 66, 0.36);
+    --neon-green: #39ff14;
+    --neon-green-soft: rgba(57, 255, 20, 0.14);
+    --neon-green-border: rgba(57, 255, 20, 0.36);
+    --shadow: 0 24px 56px rgba(0, 0, 0, 0.65);
   }
 
   * {
@@ -36,7 +38,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 28px 20px;
+    padding: 32px 20px;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
     color: var(--text);
     background: var(--bg-grad);
@@ -44,10 +46,10 @@
   }
 
   .selector-shell {
-    width: min(100%, 920px);
+    width: min(100%, 940px);
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 28px;
   }
 
   .hero {
@@ -55,76 +57,82 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
   }
 
   .eyebrow {
     font-size: 0.72rem;
     font-weight: 800;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--ludo-accent);
-    background: var(--ludo-accent-soft);
-    border: 1px solid rgba(56, 189, 248, 0.3);
-    padding: 5px 12px;
+    color: var(--gold);
+    background: var(--gold-soft);
+    border: 1px solid var(--gold-border);
+    padding: 6px 14px;
     border-radius: 999px;
   }
 
   h1 {
-    font-size: clamp(1.75rem, 3.6vw, 2.35rem);
-    font-weight: 850;
-    letter-spacing: -0.025em;
-    line-height: 1.15;
+    font-size: clamp(1.9rem, 4vw, 2.55rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    background: linear-gradient(135deg, #ffffff 15%, #e2d9ff 55%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
 
   .subtitle {
     max-width: 560px;
-    font-size: 0.92rem;
+    font-size: 0.94rem;
     color: var(--muted);
-    line-height: 1.5;
+    line-height: 1.55;
   }
 
   .games-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    gap: 22px;
   }
 
   .game-card {
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 18px;
-    padding: 24px;
-    border-radius: 22px;
+    gap: 20px;
+    padding: 26px;
+    border-radius: 24px;
     background: var(--surface);
     border: 1.5px solid var(--border);
     box-shadow: var(--shadow);
     text-decoration: none;
     color: var(--text);
+    backdrop-filter: blur(14px);
     transition:
-      transform 0.3s var(--ease-ios-spring),
+      transform 0.32s var(--ease-ios-spring),
       border-color 0.24s var(--ease-ios),
-      box-shadow 0.28s var(--ease-ios);
+      box-shadow 0.3s var(--ease-ios);
   }
 
   .game-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 26px 56px rgba(0, 0, 0, 0.55);
+    transform: translateY(-5px);
   }
 
   .game-card.ludo-card:hover {
-    border-color: var(--ludo-accent);
+    border-color: var(--gold);
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.72), 0 0 28px rgba(245, 197, 66, 0.16);
   }
 
   .game-card.snake-card:hover {
-    border-color: var(--snake-accent);
+    border-color: var(--neon-green);
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.72), 0 0 28px rgba(57, 255, 20, 0.16);
   }
 
   .card-top {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 16px;
   }
 
   .card-header {
@@ -135,56 +143,81 @@
   }
 
   .icon-badge {
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
     display: grid;
     place-items: center;
-    font-size: 1.35rem;
+    font-size: 1.45rem;
     font-weight: 800;
     border: 1px solid transparent;
   }
 
   .ludo-card .icon-badge {
-    background: var(--ludo-accent-soft);
-    color: var(--ludo-accent);
-    border-color: rgba(56, 189, 248, 0.32);
+    background: var(--gold-soft);
+    color: var(--gold);
+    border-color: var(--gold-border);
   }
 
   .snake-card .icon-badge {
-    background: var(--snake-accent-soft);
-    color: var(--snake-accent);
-    border-color: rgba(74, 222, 128, 0.32);
+    background: var(--neon-green-soft);
+    color: var(--neon-green);
+    border-color: var(--neon-green-border);
+  }
+
+  .mode-tag {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    color: #e2d9ff;
   }
 
   .game-title {
-    font-size: 1.35rem;
-    font-weight: 800;
-    letter-spacing: -0.015em;
+    font-size: 1.4rem;
+    font-weight: 850;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
   }
 
   .game-desc {
-    font-size: 0.86rem;
+    font-size: 0.88rem;
     color: var(--muted);
-    line-height: 1.5;
+    line-height: 1.55;
   }
 
   .feature-list {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    padding-top: 4px;
+    gap: 9px;
+    padding-top: 12px;
     border-top: 1px solid var(--surface-soft);
   }
 
   .feature-list li {
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     color: var(--text);
-    opacity: 0.9;
+    opacity: 0.92;
     display: flex;
     align-items: center;
     gap: 8px;
+  }
+
+  .ludo-card .feature-list li::before {
+    content: "◆";
+    color: var(--gold);
+    font-size: 0.65rem;
+  }
+
+  .snake-card .feature-list li::before {
+    content: "◆";
+    color: var(--neon-green);
+    font-size: 0.65rem;
   }
 
   .launch-btn {
@@ -193,22 +226,27 @@
     justify-content: center;
     gap: 8px;
     width: 100%;
-    padding: 13px 16px;
-    border-radius: 13px;
-    font-size: 0.9rem;
-    font-weight: 800;
+    padding: 14px 18px;
+    border-radius: 14px;
+    font-size: 0.92rem;
+    font-weight: 850;
+    letter-spacing: -0.01em;
     text-align: center;
     transition: filter 0.2s var(--ease-ios), transform 0.22s var(--ease-ios-spring);
   }
 
   .ludo-card .launch-btn {
-    background: var(--ludo-accent);
-    color: #04111d;
+    background: linear-gradient(135deg, #ffe07d 0%, var(--gold) 100%);
+    color: #161002;
   }
 
   .snake-card .launch-btn {
-    background: var(--snake-accent);
-    color: #052312;
+    background: linear-gradient(135deg, #7dff66 0%, var(--neon-green) 100%);
+    color: #061b04;
+  }
+
+  .game-card:hover .launch-btn {
+    filter: brightness(1.06);
   }
 
   .game-card:active .launch-btn {
@@ -235,14 +273,15 @@
         <div class="card-top">
           <div class="card-header">
             <span class="icon-badge" aria-hidden="true">🎲</span>
+            <span class="mode-tag">15×15 Board</span>
           </div>
           <div>
             <h2 class="game-title">Ludo & Dice</h2>
             <p class="game-desc">15×15 Ludo board with safe stars, two-coin barriers, optional snake & ladder jumps, and customizable house rules.</p>
           </div>
           <ul class="feature-list">
-            <li>• 2 or 4 players · Pass & Play or vs Smart Bot</li>
-            <li>• Coin styles, dice patterns, and sound controls</li>
+            <li>2 or 4 players · Pass & Play or vs Smart Bot</li>
+            <li>Coin styles, dice patterns, and sound controls</li>
           </ul>
         </div>
         <span class="launch-btn">Play Ludo & Dice →</span>
@@ -252,14 +291,15 @@
         <div class="card-top">
           <div class="card-header">
             <span class="icon-badge" aria-hidden="true">🐍</span>
+            <span class="mode-tag">10×10 Climb</span>
           </div>
           <div>
             <h2 class="game-title">Snake Ludo</h2>
             <p class="game-desc">10×10 Snake & Ladder climb with milestone rewards at 25, 50, 75, and 100, start yard coins, and 10 toggleable rules.</p>
           </div>
           <ul class="feature-list">
-            <li>• Solo vs Bot or 2–4 players · Multi-language UI</li>
-            <li>• Multiple board themes, coin shapes & dice styles</li>
+            <li>Solo vs Bot or 2–4 players · Multi-language UI</li>
+            <li>Multiple board themes, coin shapes & dice styles</li>
           </ul>
         </div>
         <span class="launch-btn">Play Snake Ludo →</span>
