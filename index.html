@@ -147,10 +147,63 @@
     const button = document.getElementById('zentrumBtn');
     const logo = button.querySelector('.logo');
     let busy = false;
+
+    // Logo sound, generated with Web Audio so no sound file is needed
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    let ctx;
+    const playSound = (calm) => {
+      if (!Audio) return;
+      ctx = ctx || new Audio();
+      if (ctx.state === 'suspended') ctx.resume();
+      const now = ctx.currentTime;
+      const out = ctx.createGain();
+      out.gain.value = .5; // overall volume, 0 to 1
+      out.connect(ctx.destination);
+      const tone = (from, to, start, length, peak, type = 'sine') => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const t = now + start;
+        osc.type = type;
+        osc.frequency.setValueAtTime(from, t);
+        osc.frequency.exponentialRampToValueAtTime(to, t + length);
+        gain.gain.setValueAtTime(.0001, t);
+        gain.gain.exponentialRampToValueAtTime(peak, t + .02);
+        gain.gain.exponentialRampToValueAtTime(.0001, t + length);
+        osc.connect(gain).connect(out);
+        osc.start(t);
+        osc.stop(t + length + .05);
+      };
+      if (calm) { tone(220, 220, 0, .6, .25); return; }
+      // low impact
+      tone(110, 45, 0, .9, .7);
+      // warm chord that opens up, then fades slowly
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(200, now);
+      filter.frequency.exponentialRampToValueAtTime(1400, now + .7);
+      filter.frequency.exponentialRampToValueAtTime(300, now + 2.2);
+      const pad = ctx.createGain();
+      pad.gain.setValueAtTime(.0001, now);
+      pad.gain.exponentialRampToValueAtTime(.22, now + .5);
+      pad.gain.exponentialRampToValueAtTime(.0001, now + 2.2);
+      filter.connect(pad).connect(out);
+      [110, 164.81, 220, 329.63].forEach((f) => [-6, 6].forEach((detune) => {
+        const osc = ctx.createOscillator();
+        osc.type = 'sawtooth';
+        osc.frequency.value = f;
+        osc.detune.value = detune;
+        osc.connect(filter);
+        osc.start(now);
+        osc.stop(now + 2.3);
+      }));
+    };
+
     button.addEventListener('click', () => {
       if (busy || !logo.animate) return;
       busy = true;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      playSound(calm);
+      if (calm) {
         logo.animate([{ opacity: 1 }, { opacity: .3 }, { opacity: 1 }], 500).onfinish = () => { busy = false; };
         return;
       }
