@@ -1,6 +1,6 @@
 # 🎲 Ludo & Snake Ludo
 
-<p align="center"><em>Made by <strong>Zentrum</strong> development studio</em></p>
+<p align="center"><em>Made by <strong>Zentrum</strong> Games </em></p>
 
 <p align="center">
  <img src="Assets/game-logo.png" alt="Ludo and Snake Ludo game logo" width="360">
