@@ -3,7 +3,7 @@
 <p align="center"><em>Made by <strong>Zentrum</strong> development studio</em></p>
 
 <p align="center">
-  <img src="assets/game-logo.png" alt="Ludo and Snake Ludo game logo" width="360">
+  <img src="https://raw.githubusercontent.com/argha2007/Ludo-Snake-Ladder-Game/main/assets/game-logo.png" alt="Ludo and Snake Ludo game logo" width="360">
 </p>
 
 <p align="center"><strong>Two boards. One table.</strong></p>
